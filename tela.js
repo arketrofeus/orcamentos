@@ -359,7 +359,7 @@ function aplica(troca) {
   if (o.velho) o.horas = ""; delete o.velho;
   document.querySelector('[data-aba="precos"]').hidden = modo === "comercial"; document.querySelector('[data-aba="notas"]').hidden = SITE || modo === "comercial";
   $("visao").hidden = !edita; $("visao").textContent = modo === "comercial" ? "Voltar para a visão da direção" : "Ver como o comercial vê";
-  if (modo === "comercial" && (aba === "precos" || aba === "notas" || aba === "equipe")) ir("orcamento");
+  if (modo === "comercial" && (aba === "precos" || aba === "notas")) ir("orcamento");
   const foco = document.activeElement; if (troca || !$("precos").contains(foco)) mostraPrecos(); if (!troca && $("v-orcamento").contains(foco) && foco !== $("visao")) resultado(); else desenha();
   if (lidos && (troca || !$("pdfout").contains(foco))) mostraLidos(); mostraSalvos();
 }

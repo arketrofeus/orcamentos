@@ -1,9 +1,9 @@
-/* Liga o aplicativo ao script do Google: entrada com usuário e senha, dados, comentários e equipe.
+/* Liga o aplicativo ao script do Google: entrada com usuário e senha, dados e comentários.
    Nada de custo aqui. O script só entrega custo e margem para quem é da direção. */
 window.ARKE_SITE = true;
 (function () {
   const API = window.ARKE_API || "", CH = "arke-sessao", $ = i => document.getElementById(i), esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  let token = null, desde = 0, eu = null, nomes = {}, docs = {}, ia = false, comentarios = [], equipe = [], ocupado = 0, entrou, foto = null, fotoCom = {}; const orcs = new Map(), ouv = { doc: [], col: [] }, pronto = new Promise(s => entrou = s);
+  let token = null, desde = 0, eu = null, nomes = {}, docs = {}, ia = false, comentarios = [], ocupado = 0, entrou, foto = null, fotoCom = {}; const orcs = new Map(), ouv = { doc: [], col: [] }, pronto = new Promise(s => entrou = s);
   try { token = localStorage.getItem(CH); } catch {}
   const guarda = t => { token = t; try { t ? localStorage.setItem(CH, t) : localStorage.removeItem(CH); } catch {} };
   const MSG = { senha: "Usuário ou senha incorretos.", bloqueado: "Muitas tentativas erradas. Espere 15 minutos e tente de novo.", sessao: "Sua sessão terminou. Entre de novo.", rede: "Sem conexão agora. Confira a internet e tente de novo.", sem_permissao: "Só a direção pode fazer isso.", texto: "Escreva o que está errado.", imagem: "O print precisa ser uma imagem JPG ou PNG.", grande: "O arquivo ficou grande demais. Tente um print menor.", dados: "Faltam dados. Confira e tente de novo.", nao_encontrado: "Isso não existe mais. Recarregue a página.", limite_ia: "O limite de conferências de hoje acabou.", config: "O site ainda não está ligado à planilha.", falha: "Não deu certo agora. Tente de novo em instantes." };
@@ -24,7 +24,7 @@ window.ARKE_SITE = true;
     nomes = j.nomes; ia = j.ia; desde = Math.max(0, (j.agora || 0) - 5000); // folga para o relógio de outra gravação
     let mudou = false; const vivos = new Set(j.ids); for (const k of [...orcs.keys()]) if (!vivos.has(k)) { orcs.delete(k); mudou = true; } for (const d of j.orcamentos) if (!mesma(orcs.get(d.id), d)) { orcs.set(d.id, d); mudou = true; }
     for (const p in j.docs) if (!mesma(docs[p], j.docs[p])) { docs[p] = j.docs[p]; ouv.doc.filter(x => x.p === p).forEach(x => x.f(fotoDoc(p))); }
-    if (mudou) avisaOrcs(); if (!mesma(comentarios, j.comentarios)) { comentarios = j.comentarios; mostraComentarios(); } if (j.equipe && !mesma(equipe, j.equipe)) { equipe = j.equipe; mostraEquipe(); }
+    if (mudou) avisaOrcs(); if (!mesma(comentarios, j.comentarios)) { comentarios = j.comentarios; mostraComentarios(); }
   }
   const fotoDoc = p => ({ exists: !!docs[p], data: () => docs[p] }), fotoOrcs = () => ({ docs: [...orcs].map(([id, d]) => ({ id, data: () => d })) }), avisaOrcs = () => ouv.col.filter(x => x.p === "orcamentos").forEach(x => x.f(fotoOrcs()));
   setInterval(() => { if (eu && !ocupado && document.visibilityState === "visible") chama("ver").catch(() => {}); }, 60000);
@@ -61,24 +61,23 @@ textarea{font:16px/1.5 var(--corpo);width:100%;min-height:120px;padding:12px;bor
 .print{max-width:100%;max-height:420px;border-radius:12px;border:1px solid var(--line);display:block;margin-top:12px}.colar{border:2px dashed rgba(124,240,255,.45);border-radius:16px;padding:16px}.quebra{white-space:pre-wrap;overflow-wrap:anywhere}.selo{display:inline-block;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700;background:rgba(230,190,90,.18);color:#ffe3a3}.selo.ok{background:rgba(90,230,170,.16);color:#a9f5d0}
 .codigo{font:700 22px ui-monospace,Consolas,monospace;letter-spacing:.04em;user-select:all}.chk{display:flex;gap:10px;align-items:center}.chk input{width:22px;min-height:22px}</style>`);
   const nav = document.querySelector("nav"), main = document.querySelector("main"), bt = (a, t) => `<button role="tab" data-aba="${a}">${t}</button>`;
-  nav.insertAdjacentHTML("beforeend", bt("comentarios", "Comentários") + bt("equipe", "Equipe"));
+  nav.insertAdjacentHTML("beforeend", bt("comentarios", "Comentários"));
   document.querySelector(".abre h1").insertAdjacentHTML("beforeend", '<span class="beta">Beta</span>');
   document.querySelector("header").insertAdjacentHTML("beforeend", '<div class="eu"><span id="meunome"></span><button id="sair" type="button">Sair</button></div>');
-  document.querySelector('[data-aba="equipe"]').hidden = true;
   main.insertAdjacentHTML("beforeend", `<section id="v-comentarios" hidden><h2>Comentários</h2><p class="mut gap">Achou um erro ou teve uma ideia? Conte aqui. A gente junta tudo e discute numa rodada de melhorias.<span id="cquem"></span></p>
 <div class="sec gap"><h3>Novo comentário</h3><form id="fcom" class="gap" style="display:grid;gap:16px"><label>O que está errado ou pode melhorar<textarea id="ctexto" maxlength="4000" placeholder="Ex.: o preço da base ficou zerado neste troféu. O certo seria..." required></textarea></label>
 <div class="colar" id="ccolar"><label>Print da tela (cole com Ctrl+V ou escolha o arquivo)<input type="file" id="cfoto" accept="image/*"></label><img id="cprev" class="print" alt="Print que vai junto" hidden><button type="button" id="ctira" hidden style="margin-top:12px">Tirar o print</button></div>
 <label class="chk"><input type="checkbox" id="corc" checked><span id="corct">Mandar junto o orçamento que está aberto</span></label>
 <div class="row"><button class="p" id="cenvia">Enviar comentário</button><span id="cmsg2" role="status"></span></div></form></div>
-<div class="row gap"><label style="max-width:240px">Mostrar<select id="cfiltro"><option value="aberto">Abertos</option><option value="resolvido">Resolvidos</option><option value="">Todos</option></select></label><button id="cbaixa" type="button" hidden>Baixar para a rodada de melhorias</button><span id="cbst" role="status"></span></div><div id="clista" class="gap"></div></section>
-<section id="v-equipe" hidden><h2>Equipe</h2><p class="mut gap">Quem é da direção vê custo e margem e muda as regras. O comercial vê só o preço final. Usuários e senhas não mudam por aqui.</p><div id="plista" class="gap"></div>
-<div class="sec gap"><h3>Atualizar preços das chapas</h3><p class="mut" style="margin-top:8px">A cada três meses, peça ao Claude os preços novos das notas do Bling e cole aqui o texto que ele mandar.</p><label class="gap" style="display:block">Texto da atualização<textarea id="atxt" style="min-height:80px"></textarea></label><div class="row gap"><button id="aplicaprecos" type="button">Aplicar preços</button><span id="amsg" role="status"></span></div></div></section>`);
+<div class="row gap"><label style="max-width:240px">Mostrar<select id="cfiltro"><option value="aberto">Abertos</option><option value="resolvido">Resolvidos</option><option value="">Todos</option></select></label><button id="cbaixa" type="button" hidden>Baixar para a rodada de melhorias</button><span id="cbst" role="status"></span></div><div id="clista" class="gap"></div></section>`);
+  document.querySelector('[data-aba="precos"]').textContent = "Valores e métricas"; document.querySelector("#v-precos h2").textContent = "Valores e métricas";
+  document.querySelector("#v-precos h2").insertAdjacentHTML("afterend", `<div class="sec gap" id="caixapreco"><h3>Atualizar preços das chapas</h3><p class="mut" style="margin-top:8px">A cada três meses, peça ao Claude os preços novos das notas do Bling e cole aqui o texto que ele mandar.</p><label class="gap" style="display:block">Texto da atualização<textarea id="atxt" style="min-height:80px"></textarea></label><div class="row gap"><button id="aplicaprecos" type="button">Aplicar preços</button><span id="amsg" role="status"></span></div></div>`);
   document.body.insertAdjacentHTML("beforeend", `<div class="porta" id="porta"><form id="fentra"><img src="logo.png" alt="ARKE"><h2>Orçamentos</h2><label>Usuário<input id="eusu" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label>Senha<input id="esen" name="password" type="password" autocomplete="current-password" required></label><p class="erro" id="eerro" role="alert"></p><button class="p" id="ebot">Entrar</button><p class="mut">Esqueceu a senha? Fale com a Amanda.</p></form></div>`);
 
   const fundo = v => { for (const s of [document.querySelector("header"), main, document.querySelector(".abre")]) s.inert = v; };
   function mostraEntrada(m) { fundo(true); $("porta").hidden = false; $("eerro").textContent = m || ""; $("esen").value = ""; setTimeout(() => $($("eusu").value ? "esen" : "eusu").focus(), 60); }
-  function pessoa() { $("meunome").textContent = eu.nome; document.querySelector('[data-aba="equipe"]').hidden = eu.papel !== "direcao"; $("cbaixa").hidden = eu.papel !== "direcao"; $("cquem").textContent = eu.papel === "direcao" ? " O que a direção escreve aqui só a direção vê." : ""; }
-  function depois() { $("porta").hidden = true; fundo(false); mostraComentarios(); mostraEquipe(); entrou(); }
+  function pessoa() { $("meunome").textContent = eu.nome; $("cbaixa").hidden = eu.papel !== "direcao"; $("caixapreco").hidden = eu.papel !== "direcao"; $("cquem").textContent = eu.papel === "direcao" ? " O que a direção escreve aqui só a direção vê." : ""; }
+  function depois() { $("porta").hidden = true; fundo(false); mostraComentarios(); entrou(); }
   const espera = async (b, t, f) => { const a = b.textContent; b.disabled = true; b.textContent = t; try { await f(); } finally { b.disabled = false; b.textContent = a; } };
   $("fentra").onsubmit = e => { e.preventDefault(); $("eerro").textContent = ""; espera($("ebot"), "Entrando…", async () => { try { const antes = eu?.id; desde = 0; await chama("entrar", { usuario: $("eusu").value, senha: $("esen").value }); if (antes && antes !== eu.id) return location.reload(); $("esen").value = ""; depois(); } catch (x) { $("eerro").textContent = txt(x); $("esen").select(); } }); };
   $("sair").onclick = () => { guarda(null); try { localStorage.removeItem("arke-rascunho"); } catch {} onbeforeunload = null; location.reload(); };
@@ -117,8 +116,7 @@ textarea{font:16px/1.5 var(--corpo);width:100%;min-height:120px;padding:12px;bor
     } catch (x) { $("cbst").textContent = txt(x); }
   });
 
-  /* ---------- equipe ---------- */
-  function mostraEquipe() { $("plista").innerHTML = equipe.map(p => `<div class="sec"><h3>${esc(p.nome)}</h3><p class="mut">${p.papel === "direcao" ? "Direção" : "Comercial"}${p.ativo ? "" : ", bloqueado"}. ${p.ultimo ? "Último acesso em " + esc(p.ultimo.replace(/^(\d+)-(\d+)-(\d+)/, "$3/$2/$1")) : "Nunca entrou"}.</p></div>`).join(""); }
+  /* ---------- preços das chapas ---------- */
   $("aplicaprecos").onclick = () => espera($("aplicaprecos"), "Aplicando…", async () => { let n; try { n = JSON.parse($("atxt").value); } catch { return $("amsg").textContent = "O texto não está completo. Copie tudo e cole de novo."; } if (!n?.nf || typeof n.nf !== "object" || !Object.values(n.nf).every(x => x && +x.mm2 > 0)) return $("amsg").textContent = "Esse texto não tem preços de chapa."; try { await chama("regras", { doc: { ...docs["config/precos"], nf: n.nf, atualizado: n.atualizado || new Date().toLocaleDateString("sv-SE") }, oque: "preços das chapas" }); $("atxt").value = ""; $("amsg").textContent = `Pronto. ${Object.keys(n.nf).length} chapas atualizadas.`; } catch (x) { $("amsg").textContent = txt(x); } });
 
   /* ---------- começo ---------- */
