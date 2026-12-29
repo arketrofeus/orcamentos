@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="logo.png"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; worker-src blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orçamento de troféus ARKE</title>
+<meta name="claude:search" content="Calculadora de orçamento de troféus em acrílico. A pessoa informa peças, impressão, bases e montagem, ou sobe um PDF, e vê o preço de venda e a descrição do produto. A direção vê também custo, margem e relatório. Tem abas de PDF, preços de materiais, notas de compra e orçamentos salvos. Visual noturno azul-marinho com luz azul e painéis de vidro. Também: planilha de custo, precificação.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Mesmo mundo do catálogo ARKE: noite azul-marinho, luz em movimento e painéis de vidro. Um tema só, de propósito. */
+:root{color-scheme:dark;--noite:#02041a;--real:#1746e0;--eletrico:#2a7bff;--ceu:#3fa9f5;--ciano:#7cf0ff;--ink:#eef2ff;--mut:#a3afd6;--line:rgba(255,255,255,.14);--campo:rgba(4,8,40,.72);--vidro:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));--t:#4fb2ff;--display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--corpo:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;--mola:cubic-bezier(.3,1.4,.5,1);--soft:rgba(255,255,255,.08);--blue:var(--t);--bg:var(--noite)}
+body[data-linha=essencial]{--t:#bcc6de}body[data-linha=especial]{--t:#4fb2ff}body[data-linha=premium]{--t:#e6be5a}body[data-linha=diamond]{--t:#a8f0ff}
+*{box-sizing:border-box;min-width:0}html{background:#02041a;scroll-padding-top:90px}
+body{margin:0;background:var(--noite);color:var(--ink);font:17px/1.5 var(--corpo);-webkit-font-smoothing:antialiased;overflow-x:clip}h2,h3,td,li,.mut{overflow-wrap:anywhere}td.r{overflow-wrap:normal}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.95;margin:0;font-weight:900;text-wrap:balance}h2{font-size:clamp(34px,5vw,52px)}h3{font-size:26px;font-weight:800}p{margin:0}
+.w{max-width:1320px;margin:auto;padding-inline:clamp(16px,4vw,56px)}
+button{font:700 15px var(--corpo);min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid rgba(124,240,255,.38);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;transition:transform .35s var(--mola),box-shadow .35s,border-color .3s}
+button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--ciano);box-shadow:0 8px 24px rgba(63,169,245,.35)}button:active{transform:scale(.96)}
+button.p{background:linear-gradient(135deg,var(--real),var(--eletrico));border-color:transparent;color:#fff;box-shadow:0 6px 24px rgba(23,70,224,.55),inset 0 1px 0 rgba(255,255,255,.35)}button:disabled{opacity:.45;cursor:default}
+input,select{font:16px var(--corpo);min-height:46px;width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--campo);color:var(--ink);transition:border-color .3s,box-shadow .3s}option{background:#0a1245;color:#eef2ff}
+input:hover:not(:disabled),select:hover:not(:disabled){border-color:rgba(124,240,255,.4)}input:focus,select:focus{border-color:var(--ciano);box-shadow:0 0 18px rgba(63,169,245,.35)}input::placeholder{color:#8391bf}
+:focus-visible{outline:2px solid var(--ciano);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label>input,label>select{margin-top:4px;display:block}
+.mut{color:var(--mut);font-size:15px}.r{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;background:var(--vidro);border:1px solid var(--line);border-radius:20px;padding:8px 20px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}tr:last-child>td{border-bottom:0}th{font-size:14px;color:var(--mut);font-weight:700}td.r,th.r{text-align:right}th[colspan]{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:22px!important;color:var(--t)!important}
+.avisos{background:rgba(230,190,90,.13);border:1px solid rgba(230,190,90,.42);color:#ffe3a3;border-radius:16px;padding:14px 18px}.avisos ul{margin:6px 0 0;padding-left:18px}.avisos li{margin:3px 0;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}.aurora i{position:absolute;border-radius:50%;animation:deriva 24s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:90vmax;height:90vmax;left:-30vmax;top:-40vmax;background:radial-gradient(closest-side,rgba(23,70,224,.7),transparent)}
+.aurora i:nth-child(2){width:70vmax;height:70vmax;right:-30vmax;top:10vh;background:radial-gradient(closest-side,rgba(25,182,255,.3),transparent);animation-duration:31s;animation-delay:-8s}
+.aurora i:nth-child(3){width:80vmax;height:80vmax;left:10vw;bottom:-55vmax;background:radial-gradient(closest-side,rgba(92,88,237,.45),transparent);animation-duration:37s;animation-delay:-15s}
+@keyframes deriva{to{transform:translate3d(9vw,7vh,0) scale(1.18)}}
+#luz{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;z-index:0;pointer-events:none;background:radial-gradient(closest-side,rgba(63,169,245,.17),transparent);opacity:0;transition:opacity .6s}
+header{position:sticky;top:10px;z-index:20;margin:10px clamp(10px,3vw,40px) 0;display:flex;align-items:center;gap:16px;padding:8px 12px 8px 20px;border-radius:18px;background:rgba(4,8,40,.78);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 12px 40px rgba(0,0,20,.45)}
+header img{height:34px;width:auto;display:block;flex:none}nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;padding:4px 2px}nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:0;background:none;color:var(--mut);font-weight:600;padding:8px 14px}nav button:hover:not(:disabled){color:var(--ink);background:rgba(255,255,255,.08);box-shadow:none}nav button[aria-selected=true],nav button[aria-selected=true]:hover:not(:disabled){color:#fff;background:linear-gradient(135deg,var(--real),var(--eletrico));box-shadow:0 0 22px rgba(42,123,255,.7)}
+.abre{position:relative;z-index:1;padding-block:clamp(24px,4vw,44px) 0}.abre h1{font-size:clamp(42px,7vw,84px);text-shadow:0 0 60px rgba(63,169,245,.25)}.abre em{font-style:normal;color:transparent;background:linear-gradient(100deg,var(--ciano),var(--ceu) 30%,#6e7bff 60%,var(--ciano)) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;animation:correr 7s linear infinite}@keyframes correr{to{background-position:-220% 0}}
+main{position:relative;z-index:1;padding-block:clamp(20px,3vw,36px) 70px}
+</style>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div id="luz" aria-hidden="true"></div>
+<header><img src="logo.png" alt="ARKE" width="51" height="34"><nav role="tablist" aria-label="Partes do aplicativo"><button role="tab" data-aba="orcamento">Orçamento</button><button role="tab" data-aba="pdf">Ler PDF</button><button role="tab" data-aba="salvos">Salvos</button><button role="tab" data-aba="precos">Preços</button><button role="tab" data-aba="notas">Notas do Bling</button></nav></header>
+<div class="w abre"><h1>Orçamento de <em>troféus</em></h1><p class="mut" id="fonteTopo" style="margin-top:10px"></p><button id="visao" data-visao="1" hidden style="margin-top:12px"></button></div>
+<main class="w">
+<style>
+.dois{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}@media(min-width:980px){.dois{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.lado{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:thin}}
+.lado,.sec{background:var(--vidro);border:1px solid var(--line);border-radius:20px;padding:20px 22px}.lado{border-color:color-mix(in srgb,var(--t) 45%,transparent);box-shadow:0 0 50px color-mix(in srgb,var(--t) 14%,transparent)}
+.topo{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:18px 0 22px;align-items:end}
+.sec{margin-bottom:16px}.sec>.row{justify-content:space-between}
+.lin{display:grid;align-items:end;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}.lin:last-child{border-bottom:0;padding-bottom:2px}
+.lin .lg{grid-column:span 2}.lin .nota{grid-column:1/-1;background:rgba(230,190,90,.13);color:#ffe3a3;padding:8px 12px;border-radius:12px;font-size:15px}
+.precos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.precos div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:14px}.precos b{display:block;font:800 34px/1 var(--display);margin:4px 0;font-variant-numeric:tabular-nums}.precos .mut{font-size:14px}.precos div{container-type:inline-size}.precos b{white-space:nowrap;font-size:clamp(20px,19cqw,34px)}
+.precos div:first-child{background:linear-gradient(120deg,rgba(23,70,224,.75),rgba(63,169,245,.32));border-color:rgba(124,240,255,.4)}.precos div:first-child .mut{color:#d5e2ff}
+.custo{font:900 clamp(48px,6vw,68px)/.95 var(--display);font-variant-numeric:tabular-nums;color:transparent;background:linear-gradient(180deg,#fff 20%,var(--t) 98%);-webkit-background-clip:text;background-clip:text;width:max-content;max-width:100%}
+.barra{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:15px;margin:11px 0}.barra i{grid-column:1/-1;height:6px;background:rgba(255,255,255,.1);border-radius:3px}.barra i::before{content:"";display:block;height:100%;width:var(--w);border-radius:3px;background:var(--t);box-shadow:0 0 12px color-mix(in srgb,var(--t) 70%,transparent)}
+.gap{margin-top:20px}.texto{font:15px/1.5 var(--corpo);white-space:pre-wrap;overflow-wrap:anywhere;background:var(--campo);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.bloco{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+</style>
+<section id="v-orcamento"><div class="dois"><div>
+<div class="row"><h2 id="tit">Novo orçamento</h2><button id="novo">Limpar e começar outro</button><button id="fazquadro">Montar um quadro</button><button id="exemplo">Ver um exemplo</button></div>
+<div class="topo" id="topo"></div><div id="quadro"></div><div id="secs"></div></div>
+<aside class="lado"><div id="res" aria-live="polite"></div><div class="bloco"><div id="neg"></div><div id="negout" aria-live="polite"></div></div><div id="descr" class="bloco"></div><div id="comp" class="bloco"></div></aside></div></section>
+<style>.solta{border:2px dashed rgba(124,240,255,.55);border-radius:20px;padding:34px 16px;text-align:center;background:linear-gradient(120deg,rgba(23,70,224,.4),rgba(63,169,245,.16));margin:18px 0;transition:box-shadow .3s}.solta strong{display:block;font:800 30px/1 var(--display);text-transform:uppercase}.solta.sobre{box-shadow:0 0 40px rgba(124,240,255,.45)}.solta input{max-width:360px;margin:14px auto 0}input::file-selector-button{font:700 14px var(--corpo);border:0;border-radius:999px;padding:6px 14px;margin-right:10px;background:var(--eletrico);color:#fff}.pag{display:flex;gap:12px;overflow-x:auto;margin:16px 0}.pag canvas{height:340px;cursor:zoom-in;width:auto;border-radius:14px;flex:none;background:#fff}.pag canvas.grande{height:auto;width:min(1800px,240%);cursor:zoom-out}</style>
+<section id="v-pdf" hidden><h2>Ler PDF</h2><p class="mut">Suba o PDF em tamanho real, com um título de material ("Preto 5mm", "Base caixa Preto 3mm", "Impressão UV") e as peças abaixo dele. O aplicativo mede cada forma e calcula o preço. O troféu montado não entra na conta; se quiser, peça a conferência para ver se falta alguma peça.</p>
+<div class="solta" id="solta"><strong>Solte o PDF aqui</strong><input type="file" id="arq" accept="application/pdf" aria-label="Escolher PDF"></div>
+<p id="pdfst" role="status"></p><div class="pag" id="pag"></div><div id="pdfout"></div></section>
+<section id="v-salvos" hidden><h2>Orçamentos salvos</h2><p class="mut gap">Quem tem acesso ao aplicativo vê esta lista.</p><div class="gap" style="max-width:420px"><label>Buscar por nome, cliente ou linha<input id="busca" type="search"></label></div><div id="lista" class="gap"></div></section>
+<section id="v-precos" hidden><h2>Preços e regras</h2><div id="precos" class="gap"></div></section>
+<section id="v-notas" hidden><h2>Notas de entrada</h2><p class="mut gap">Busca no Bling as notas dos fornecedores de material, guarda os itens e calcula a média e o maior preço dos últimos três meses por chapa, com o imposto e o frete da nota. Pode parar e continuar depois.</p>
+<div class="row gap"><button class="p" id="buscar">Buscar notas no Bling</button><button id="parar" hidden>Parar</button></div><p id="nst" role="status" class="gap"></p><div id="nout" class="gap"></div></section>
+</main>
+<script src="config.js?v=202612291515"></script><script src="ponte.js?v=202612291515"></script><script src="motor.js?v=202612291515"></script><script src="geo.js?v=202612291515"></script><script src="projeto.js?v=202612291515"></script><script src="texto.js?v=202612291515"></script><script src="relatorio.js?v=202612291515"></script><script src="tela.js?v=202612291515"></script></body></html>
